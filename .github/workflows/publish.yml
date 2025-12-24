@@ -7,14 +7,18 @@ on:
     paths:
       - "pyproject.toml"
 
+permissions:
+  issues: write
+
 jobs:
   publish_node:
     runs-on: ubuntu-latest
+    if: ${{ github.repository_owner == 'wustar1109' }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Publish to Comfy Registry
-        uses: Comfy-Org/publish-node-action@main
+        uses: Comfy-Org/publish-node-action@v1
         with:
           personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
